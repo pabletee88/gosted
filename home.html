@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOSTED - Inicio</title>
+    <meta name="description" content="Streetwear oscuro, premium y minimalista. Colección Stay Unseen — disponible solo en Halloween.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="images/icono.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="main-content" class="main-content">
+        <div class="halloween-banner">
+            <div class="banner-content">
+                <span class="banner-text" data-translate="halloween_banner">🎃 Halloween Event: The 'Stay Unseen' Collection — Available Until October 31</span>
+                <div class="countdown-timer">
+                    <span id="countdown"></span>
+                </div>
+            </div>
+        </div>
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <img src="images/logo.png" alt="GOSTED" class="header-ghost-icon" />
+                    </div>
+                    <nav class="nav" id="main-nav">
+                        <a href="home.html" class="nav-link active" data-translate="nav_home">Inicio</a>
+                        <a href="collection.html" class="nav-link" data-translate="nav_collection">Colección</a>
+                        <a href="about.html" class="nav-link" data-translate="nav_about">Sobre Nosotros</a>
+                        <a href="contact.html" class="nav-link" data-translate="nav_contact">Contacto</a>
+                    </nav>
+                    <div class="header-actions">
+                        <div class="language-selector" id="language-selector">
+                            <div class="language-toggle" id="language-toggle">
+                                <span class="language-flag" id="current-flag">🇪🇸</span>
+                                <span class="language-code" id="current-lang">ES</span>
+                                <span class="dropdown-arrow">▼</span>
+                            </div>
+                            <div class="language-dropdown" id="language-dropdown">
+                                <div class="language-option active" data-lang="es">
+                                    <span class="lang-flag">🇪🇸</span>
+                                    <span class="lang-name">Español</span>
+                                </div>
+                                <div class="language-option" data-lang="en">
+                                    <span class="lang-flag">🇬🇧</span>
+                                    <span class="lang-name">English</span>
+                                </div>
+                                <div class="language-option" data-lang="fr">
+                                    <span class="lang-flag">🇫🇷</span>
+                                    <span class="lang-name">Français</span>
+                                </div>
+                                <div class="language-option" data-lang="de">
+                                    <span class="lang-flag">🇩🇪</span>
+                                    <span class="lang-name">Deutsch</span>
+                                </div>
+                                <div class="language-option" data-lang="zh">
+                                    <span class="lang-flag">🇨🇳</span>
+                                    <span class="lang-name">中文</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="language-selector currency-selector" id="currency-selector">
+                            <div class="language-toggle currency-toggle" id="currency-toggle">
+                                <span class="currency-symbol language-flag" id="current-currency-symbol">€</span>
+                                <span class="currency-code language-code" id="current-currency">EUR</span>
+                                <span class="dropdown-arrow">▼</span>
+                            </div>
+                            <div class="language-dropdown currency-dropdown" id="currency-dropdown">
+                                <div class="language-option currency-option active" data-currency="EUR"><span class="lang-flag">€</span><span class="lang-name">EUR</span></div>
+                                <div class="language-option currency-option" data-currency="USD"><span class="lang-flag">$</span><span class="lang-name">USD</span></div>
+                                <div class="language-option currency-option" data-currency="GBP"><span class="lang-flag">£</span><span class="lang-name">GBP</span></div>
+                                <div class="language-option currency-option" data-currency="JPY"><span class="lang-flag">¥</span><span class="lang-name">JPY</span></div>
+                                <div class="language-option currency-option" data-currency="CNY"><span class="lang-flag">¥</span><span class="lang-name">CNY</span></div>
+                            </div>
+                        </div>
+                        <div class="cart-icon" id="cart-icon">
+                            <span class="cart-symbol">🛒</span>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div id="pages-container">
+            <div class="page" id="home-page">
+                <section class="hero enhanced-hero">
+                    <div class="hero-content">
+                        <div class="hero-decorative-logo">
+                            <img src="images/fantasmainicio.svg" alt="Ghost Logo" class="ghost-logo-decorative" />
+                        </div>
+                        <div class="hero-brand">
+                            <div class="brand-glow-effect"></div>
+                        </div>
+                        <p class="hero-tagline">Stay Unseen.</p>
+                        <div class="halloween-event-text">
+                            <h2 class="glitch-text" data-text="El invisible se levanta este Halloween" data-translate="event_text">El invisible se levanta este Halloween.</h2>
+                        </div>
+                        <div class="hero-countdown">
+                            <div class="countdown-display">
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="hero-days">0</span>
+                                    <span class="countdown-label" data-translate="days">DÍAS</span>
+                                </div>
+                                <div class="countdown-separator">:</div>
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="hero-hours">0</span>
+                                    <span class="countdown-label" data-translate="hours">HORAS</span>
+                                </div>
+                                <div class="countdown-separator">:</div>
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="hero-minutes">0</span>
+                                    <span class="countdown-label" data-translate="minutes">MINUTOS</span>
+                                </div>
+                                <div class="countdown-separator">:</div>
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="hero-seconds">0</span>
+                                    <span class="countdown-label" data-translate="seconds">SEGUNDOS</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary explore-collection-btn" data-translate="hero_button1">Explorar la Colección</button>
+                            <button class="btn btn-secondary join-movement-btn" data-translate="hero_button2">Únete al Movimiento</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="collection-preview" id="collection-section">
+                    <div class="container">
+                        <h2 class="section-title" data-translate="collection_title">Colección Stay Unseen</h2>
+                        <div class="products-grid" id="products-grid">
+                            </div>
+                    </div>
+                </section>
+
+                <section class="about-preview">
+                    <div class="container">
+                        <h2 class="section-title" data-translate="about_title">Sobre GOSTED</h2>
+                        <p class="about-text" data-translate="about_text">Nacido en las sombras de la ciudad. GOSTED combina minimalismo y rebeldía — creado para aquellos que se mueven invisibles.</p>
+                    </div>
+                </section>
+
+                <form class="newsletter prominent-newsletter" id="newsletter-section" netlify>
+                    <div class="container">
+                        <div class="newsletter-content">
+                            <h2 class="newsletter-title glowing-title" data-translate="newsletter_text">Únete a los invisibles.</h2>
+                            <div class="newsletter-form">
+                                <input type="email" class="newsletter-input" placeholder="Tu email" data-translate="email_placeholder">
+                                <button class="btn btn-primary" data-translate="subscribe_button">Suscribirse</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            </div>
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4 data-translate="footer_shop">Tienda</h4>
+                        <ul>
+                            <li><a href="collection.html" data-translate="footer_collection">Colección Stay Unseen</a></li>
+                            <li><a href="collection.html" data-translate="footer_new_arrivals">Novedades</a></li>
+                            <li><a href="collection.html" data-translate="footer_all_products">Todos los Productos</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-translate="footer_support">Soporte</h4>
+                        <ul>
+                            <li><a href="faq.html" data-page="faq" data-translate="footer_faq">Preguntas Frecuentes</a></li>
+                            <li><a href="shipping-returns.html" data-page="shipping-returns" data-translate="footer_shipping">Envíos y Devoluciones</a></li>
+                            <li><a href="size-guide.html" data-page="size-guide" data-translate="footer_size_guide">Guía de Tallas</a></li>
+                            <li><a href="contact.html" data-page="contact" data-translate="footer_contact">Contáctanos</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-translate="footer_social">Social</h4>
+                        <ul>
+                            <li><a href="#" target="_blank">Instagram</a></li>
+                            <li><a href="#" target="_blank">TikTok</a></li>
+                            <li><a href="#" target="_blank">X</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-translate="footer_legal">Legal</h4>
+                        <ul>
+                            <li><a href="privacy-policy.html" data-page="privacy-policy" data-translate="footer_privacy">Política de Privacidad</a></li>
+                            <li><a href="terms-conditions.html" data-page="terms-conditions" data-translate="footer_terms">Términos y Condiciones</a></li>
+                            <li><a href="refund-policy.html" data-page="refund-policy" data-translate="footer_refund">Política de Reembolso</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 GOSTED. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        <div class="cart-overlay" id="cart-overlay">
+            <div class="cart-panel">
+                <div class="cart-header">
+                    <h3 data-translate="cart_title">Carrito de Compras</h3>
+                    <button class="cart-close" id="cart-close">✕</button>
+                </div>
+                <div class="cart-items" id="cart-items">
+                    </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <div class="total-row">
+                            <span data-translate="cart_subtotal">Subtotal:</span>
+                            <span id="cart-subtotal">€0</span>
+                        </div>
+                        <div class="shipping-info">
+                            <small data-translate="cart_free_shipping">Envío gratuito en pedidos superiores a €100</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full-width" id="checkout-btn" data-translate="cart_checkout">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+        <div class="notification" id="notification">
+            <span id="notification-text"></span>
+        </div>
+        <div class="stripe-loading-overlay" id="stripe-loading-overlay">
+            <div class="stripe-loading-content">
+                <div class="loading-spinner">🎃</div>
+                <h3>Redirecting to Stripe Checkout...</h3>
+                <p>Please wait while we process your order</p>
+            </div>
+        </div>
+
+        <div class="halloween-decorations">
+            <div class="halloween-emoji emoji-pumpkin-1">🎃</div>
+            <div class="halloween-emoji emoji-ghost-1">👻</div>
+            <div class="halloween-emoji emoji-bat-1">🦇</div>
+            <div class="halloween-emoji emoji-skull-1">💀</div>
+            <div class="halloween-emoji emoji-spider-1">🕷️</div>
+            <div class="halloween-emoji emoji-pumpkin-2">🎃</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

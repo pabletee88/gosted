@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOSTED - Checkout</title>
+  <meta name="description" content="Finaliza tu pedido en GOSTED">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/icono.svg">
+  <link rel="stylesheet" href="style.css">
+  <!-- Stripe publishable key (replace) -->
+  <meta name="stripe-pk" content="pk_test_51SKkalRxm9irongPKQLQcCjcsrjR4JKbxKXwWfwXahQidxvOycxCC21EsmzBaswlQRkZEAXJvdQaR7H3n6xs8xy700xfS5hHFH">
+</head>
+<body>
+  <div id="main-content" class="main-content">
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <img src="images/logo.png" alt="GOSTED" class="header-ghost-icon" />
+          </div>
+          <nav class="nav" id="main-nav">
+            <a href="home.html" class="nav-link" data-translate="nav_home">Inicio</a>
+            <a href="collection.html" class="nav-link" data-translate="nav_collection">Colección</a>
+            <a href="about.html" class="nav-link" data-translate="nav_about">Sobre Nosotros</a>
+            <a href="contact.html" class="nav-link" data-translate="nav_contact">Contacto</a>
+          </nav>
+          <div class="header-actions">
+            <div class="language-selector" id="language-selector">
+              <div class="language-toggle" id="language-toggle">
+                <span class="language-flag" id="current-flag">🇪🇸</span>
+                <span class="language-code" id="current-lang">ES</span>
+                <span class="dropdown-arrow">▼</span>
+              </div>
+              <div class="language-dropdown" id="language-dropdown">
+                <div class="language-option active" data-lang="es"><span class="lang-flag">🇪🇸</span><span class="lang-name">Español</span></div>
+                <div class="language-option" data-lang="en"><span class="lang-flag">🇬🇧</span><span class="lang-name">English</span></div>
+                <div class="language-option" data-lang="fr"><span class="lang-flag">🇫🇷</span><span class="lang-name">Français</span></div>
+                <div class="language-option" data-lang="de"><span class="lang-flag">🇩🇪</span><span class="lang-name">Deutsch</span></div>
+                <div class="language-option" data-lang="zh"><span class="lang-flag">🇨🇳</span><span class="lang-name">中文</span></div>
+              </div>
+            </div>
+            <div class="language-selector currency-selector" id="currency-selector">
+              <div class="language-toggle currency-toggle" id="currency-toggle">
+                <span class="currency-symbol language-flag" id="current-currency-symbol">€</span>
+                <span class="currency-code language-code" id="current-currency">EUR</span>
+                <span class="dropdown-arrow">▼</span>
+              </div>
+              <div class="language-dropdown currency-dropdown" id="currency-dropdown">
+                <div class="language-option currency-option active" data-currency="EUR"><span class="lang-flag">€</span><span class="lang-name">EUR</span></div>
+                <div class="language-option currency-option" data-currency="USD"><span class="lang-flag">$</span><span class="lang-name">USD</span></div>
+                <div class="language-option currency-option" data-currency="GBP"><span class="lang-flag">£</span><span class="lang-name">GBP</span></div>
+                <div class="language-option currency-option" data-currency="JPY"><span class="lang-flag">¥</span><span class="lang-name">JPY</span></div>
+                <div class="language-option currency-option" data-currency="CNY"><span class="lang-flag">¥</span><span class="lang-name">CNY</span></div>
+              </div>
+            </div>
+            <div class="cart-icon" id="cart-icon">
+              <span class="cart-symbol">🛒</span>
+              <span class="cart-count" id="cart-count">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page" id="checkout-page">
+      <div class="container">
+        <h1 class="page-title">Checkout</h1>
+        <div class="checkout-layout" style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:24px 0;">
+          <div class="checkout-left">
+            <div class="card">
+              <div class="card__body">
+                <h3>Datos de envío</h3>
+                <form id="checkout-form" class="checkout-form">
+                  <div class="form-row">
+                    <div class="form-group"><label>Nombre</label><input class="form-control" required></div>
+                    <div class="form-group"><label>Apellidos</label><input class="form-control" required></div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group full"><label>Email</label><input type="email" class="form-control" required></div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Teléfono</label>
+                      <div class="phone-input-wrapper">
+                        <select class="form-control phone-prefix" id="phone-prefix">
+                          <option value="+34" data-country="ES">🇪🇸 +34</option>
+                          <option value="+1" data-country="US">🇺🇸 +1</option>
+                          <option value="+44" data-country="GB">🇬🇧 +44</option>
+                          <option value="+33" data-country="FR">🇫🇷 +33</option>
+                          <option value="+49" data-country="DE">🇩🇪 +49</option>
+                          <option value="+39" data-country="IT">🇮🇹 +39</option>
+                          <option value="+351" data-country="PT">🇵🇹 +351</option>
+                          <option value="+31" data-country="NL">🇳🇱 +31</option>
+                          <option value="+32" data-country="BE">🇧🇪 +32</option>
+                          <option value="+41" data-country="CH">🇨🇭 +41</option>
+                          <option value="+43" data-country="AT">🇦🇹 +43</option>
+                          <option value="+45" data-country="DK">🇩🇰 +45</option>
+                          <option value="+46" data-country="SE">🇸🇪 +46</option>
+                          <option value="+47" data-country="NO">🇳🇴 +47</option>
+                          <option value="+358" data-country="FI">🇫🇮 +358</option>
+                          <option value="+353" data-country="IE">🇮🇪 +353</option>
+                          <option value="+48" data-country="PL">🇵🇱 +48</option>
+                          <option value="+420" data-country="CZ">🇨🇿 +420</option>
+                          <option value="+30" data-country="GR">🇬🇷 +30</option>
+                          <option value="+86" data-country="CN">🇨🇳 +86</option>
+                          <option value="+81" data-country="JP">🇯🇵 +81</option>
+                          <option value="+82" data-country="KR">🇰🇷 +82</option>
+                          <option value="+61" data-country="AU">🇦🇺 +61</option>
+                          <option value="+64" data-country="NZ">🇳🇿 +64</option>
+                          <option value="+55" data-country="BR">🇧🇷 +55</option>
+                          <option value="+52" data-country="MX">🇲🇽 +52</option>
+                          <option value="+54" data-country="AR">🇦🇷 +54</option>
+                          <option value="+56" data-country="CL">🇨🇱 +56</option>
+                          <option value="+57" data-country="CO">🇨🇴 +57</option>
+                          <option value="+51" data-country="PE">🇵🇪 +51</option>
+                          <option value="+27" data-country="ZA">🇿🇦 +27</option>
+                          <option value="+91" data-country="IN">🇮🇳 +91</option>
+                          <option value="+971" data-country="AE">🇦🇪 +971</option>
+                          <option value="+966" data-country="SA">🇸🇦 +966</option>
+                          <option value="+7" data-country="RU">🇷🇺 +7</option>
+                          <option value="+90" data-country="TR">🇹🇷 +90</option>
+                        </select>
+                        <input type="tel" class="form-control phone-number" id="phone-number" placeholder="123 456 789" required />
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label>Preferencia de contacto</label>
+                      <select class="form-control" id="contact-preference">
+                        <option value="any" selected>Indiferente</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="sms">SMS</option>
+                        <option value="call">Llamada</option>
+                      </select>
+                      <small class="form-hint muted">Usado si necesitamos confirmar detalles de entrega.</small>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group full"><label>Dirección</label><input class="form-control" required></div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group"><label>Ciudad</label><input class="form-control" required></div>
+                    <div class="form-group"><label>Código Postal</label><input class="form-control" id="postal-code" required></div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group"><label>País</label><select class="form-control" id="country-select"></select></div>
+                    <div class="form-group" id="region-wrapper" class="hidden">
+                      <label id="region-label">Provincia/Región</label>
+                      <select class="form-control" id="region-select"></select>
+                      <input class="form-control hidden" id="region-input" placeholder="Introduce provincia/estado" />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group full"><label>Método de envío</label>
+                      <select class="form-control" id="shipping-method">
+                        <option value="standard">Estándar (5-7 días)</option>
+                      </select>
+                      <small class="muted">España (Península/Canarias): 3€ · Resto países: 5€ · Gratis desde 100€</small>
+                    </div>
+                  </div>
+                  <div class="form-row coupon-row">
+                    <div class="form-group coupon"><label>Cupón</label><input id="coupon-input" class="form-control" placeholder="Introduce tu cupón"></div>
+                    <button id="apply-coupon" type="button" class="btn btn--outline apply-btn">Aplicar</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px;">
+              <div class="card__body">
+                <h3>Tu pedido</h3>
+                <div id="checkout-items" class="checkout-items" style="display:flex;flex-direction:column;gap:12px;"></div>
+              </div>
+            </div>
+          </div>
+          <aside class="checkout-right">
+            <div class="card" style="position:sticky;top:16px;">
+              <div class="card__body">
+                <h3>Resumen</h3>
+                <div class="summary-row" style="display:flex;justify-content:space-between;margin:8px 0;"><span>Subtotal</span><strong id="checkout-subtotal">€0</strong></div>
+                <div class="summary-row" style="display:flex;justify-content:space-between;margin:8px 0;"><span>Envío</span><strong id="checkout-shipping">€0</strong></div>
+                <div class="summary-row" style="display:flex;justify-content:space-between;margin:8px 0;"><span>Descuento</span><strong id="checkout-discount">€0</strong></div>
+                <hr style="opacity:.2;">
+                <div class="summary-row" style="display:flex;justify-content:space-between;margin:8px 0;font-size:1.2rem;"><span>Total</span><strong id="checkout-total">€0</strong></div>
+                <button id="place-order" class="btn btn--primary btn--full-width" style="margin-top:12px;">Procesar Pedido</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4 data-translate="footer_shop">Tienda</h4>
+            <ul>
+              <li><a href="collection.html" data-translate="footer_collection">Colección Stay Unseen</a></li>
+              <li><a href="collection.html" data-translate="footer_new_arrivals">Novedades</a></li>
+              <li><a href="collection.html" data-translate="footer_all_products">Todos los Productos</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4 data-translate="footer_support">Soporte</h4>
+            <ul>
+              <li><a href="faq.html" data-translate="footer_faq">Preguntas Frecuentes</a></li>
+              <li><a href="shipping-returns.html" data-translate="footer_shipping">Envíos y Devoluciones</a></li>
+              <li><a href="size-guide.html" data-translate="footer_size_guide">Guía de Tallas</a></li>
+              <li><a href="contact.html" data-translate="footer_contact">Contáctanos</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4 data-translate="footer_social">Social</h4>
+            <ul>
+              <li><a href="#" target="_blank">Instagram</a></li>
+              <li><a href="#" target="_blank">TikTok</a></li>
+              <li><a href="#" target="_blank">X</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4 data-translate="footer_legal">Legal</h4>
+            <ul>
+              <li><a href="privacy-policy.html" data-translate="footer_privacy">Política de Privacidad</a></li>
+              <li><a href="terms-conditions.html" data-translate="footer_terms">Términos y Condiciones</a></li>
+              <li><a href="refund-policy.html" data-translate="footer_refund">Política de Reembolso</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 GOSTED. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script id="gmaps" src="https://maps.googleapis.com/maps/api/js?key=&libraries=places" async defer></script>
+  <script src="https://js.stripe.com/v3"></script>
+  <script src="app.js"></script>
+</body>
+</html>
